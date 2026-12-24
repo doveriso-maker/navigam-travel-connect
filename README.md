@@ -12,6 +12,10 @@ In a client that supports remote MCP servers, add **NAVIGAM** with the following
 
 Use the client's remote MCP settings. Support depends on the product and account. The public server needs no NAVIGAM account or API key. Discover the available tools with `tools/list`.
 
+## Install from GitHub
+
+Use `doveriso-maker/navigam-travel-connect` for new installations. The [Claude Code](.claude-plugin/marketplace.json) and [Codex](.agents/plugins/marketplace.json) marketplace entries reference the same remote service. The [Gemini CLI extension](gemini-extension.json) uses HTTP. [Copilot](examples/copilot.json) and [Grok](examples/grok.json) configuration examples are also available. For clients that understand agent skills, see [SKILL.md](SKILL.md). Review [data handling](SECURITY.md) before connecting.
+
 ## Moving from the previous repository
 
 Existing direct HTTP connections keep the same URL, including existing agent query parameters. If you installed a GitHub marketplace plugin, Gemini CLI extension, local stdio adapter or SKILL.md package from `doveriso-maker/navigam-travel-skill`, add the remote connection first. Check that `navigam_sample_day` and `navigam_plan_walk` appear before retiring the old integration. Clients that only support local packages require a compatible remote MCP client. This repository does not ship a local runtime.
