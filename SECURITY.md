@@ -2,6 +2,10 @@
 
 This page covers the public Travel Day connector and its sample preview. It does not cover private trip management, the mobile app or checkout.
 
+## Group travel privacy
+
+Use only with authorization. A hosted assistant may retain its attachments. Keep original WhatsApp exports on a trusted local device. The hosted review tool accepts anonymous paraphrases of travel facts only. Do not submit transcripts, attachments, message quotes, links, private information or sender details. Screening cannot identify every personal detail. Review and approve the summary first. Normal infrastructure and client logs may apply. A review does not call the planner, write to the trip usage table or send notes to a model provider. Planning is a separate step. This distribution contains connection instructions and public interfaces only. The service implementation remains on NAVIGAM infrastructure.
+
 ## What the connector can do
 
 The remote service provides read-only planning tools. Use tools/list for the current list. Explicit requests may include hotel or activity searches using public trip criteria. The public connector cannot sign into an account, make bookings, initiate check-in or take payments.

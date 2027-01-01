@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "navigam-travel-day",
-      "description": "Plan walking days, multi-city routes, weather alternatives and shared costs. No bookings.",
+      "description": "Turn authorized WhatsApp group travel decisions into a multi-day city itinerary with meals and maps. Walking days, multi-city routes and weather alternatives. Read only.",
       "source": "./plugins/navigam-travel-day"
     }
   ],

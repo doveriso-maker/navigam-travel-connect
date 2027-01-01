@@ -1,5 +1,11 @@
 # NAVIGAM Travel Day
 
+## WhatsApp group planning · 0.32.1
+
+Use the hosted NAVIGAM Trips connector for an authorized, anonymous summary of group travel decisions. When a trusted offline client supports local files, start from a WhatsApp export without media in that client. Only user-approved anonymous travel notes may be submitted to `navigam_whatsapp_import`. Confirm the review before using `navigam_trip`. See [data handling](SECURITY.md). This connector contains no planning engine. Update previous installations to the current connector.
+
+**תכנון משיחת קבוצת WhatsApp** — קובץ השיחה נשאר בסביבה המקומית. לשרת מעבירים רק סיכום אנונימי שאושר. לפני בניית המסלול בודקים את ההחלטות ומבררים מה חסר.
+
 ## Multi-day planning in one city
 
 Add **NAVIGAM Trips** as a second Streamable HTTP connection. Use `tools/list` to discover `navigam_trip` for daily schedules, meals and map links. Use only public destinations and non-identifying trip preferences. No bookings or payments. Availability is limited. Check current opening hours and access before travel. The existing Travel Day connection stays available.
