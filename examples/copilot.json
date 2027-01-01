@@ -6,7 +6,7 @@
     },
     "navigam_trips": {
       "type": "http",
-      "url": "https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill"
+      "url": "https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill?agent=copilot"
     }
   }
 }
