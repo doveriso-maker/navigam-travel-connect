@@ -2,6 +2,9 @@
   "mcpServers": {
     "navigam": {
       "url": "https://navigam-travel-pilot.vercel.app/api/mcp?agent=codex"
+    },
+    "navigam_trips": {
+      "url": "https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill"
     }
   }
 }
