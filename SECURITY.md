@@ -8,7 +8,13 @@ The remote service provides read-only planning tools. Use tools/list for the cur
 
 Use a public destination, language, pace and optionally four to six public sights. For follow-up searches use only the public sample link. Do not send private addresses, precise personal locations, contact details, travel documents, credentials, order references or conversation transcripts. Input checks reject unexpected tool fields and some sensitive patterns. They cannot detect all personal information in free text.
 
-## Processing and safeguards
+## NAVIGAM Trips · multi-day itinerary
+
+The additional read-only server at https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill runs on Supabase. It accepts a public city and country, dates, duration, approximate transit times, anonymous group counts, optional child ages, interests, pace and language. No account, booking, payment, private address or transcript is needed. Omit identifying combinations and use general constraints. Inputs are validated and requests are subject to shared capacity limits.
+
+Planning can use public map, geocoding, nature and weather services, including OpenStreetMap, Overture Maps, Open-Meteo, GBIF and Google Maps. OpenAI processes an itinerary summary for quality checks with storage disabled in the request. Public venue information can be cached. The service records request markers and usage costs. Infrastructure providers can process network metadata and retain operational logs under their policies. Map links open external services. Verify current hours, age limits and accessibility before travel.
+
+## Travel Day processing and safeguards
 
 - The public service uses HTTPS, JSON request validation, bounded request sizes and no-store API responses. It restricts browser origins when supplied and disallows camera, microphone and geolocation access in the preview.
 - Hosting runs on Vercel with the application functions configured in the United States. Network routing, operational metadata and provider processing may involve other countries. The connector does not need a customer database or an account identifier.
