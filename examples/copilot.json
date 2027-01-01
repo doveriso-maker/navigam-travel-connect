@@ -3,6 +3,10 @@
     "navigam": {
       "type": "http",
       "url": "https://navigam-travel-pilot.vercel.app/api/mcp?agent=copilot"
+    },
+    "navigam_trips": {
+      "type": "http",
+      "url": "https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill"
     }
   }
 }
