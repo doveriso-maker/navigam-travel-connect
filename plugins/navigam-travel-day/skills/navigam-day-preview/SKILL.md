@@ -1,8 +1,14 @@
 ---
 name: navigam-day-preview
-description: Plan walking days and multi-city trips with sights, meals and maps. Choose and reorder stops for interests, rain, delays or closures using supplied walking estimates. Optional dated hotel and tour searches. Read only. No personal data.
+description: Plan a multi-day stay in one city with meals, maps and interests. Also plan walking days, multi-city routes and weather alternatives. Read only. No personal data.
 ---
 # NAVIGAM Travel Day
+
+## Multi-day itinerary in one city
+
+Use the additional NAVIGAM Trips server at https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill over Streamable HTTP. Discover `navigam_trip` with `tools/list` and use it when a traveler asks for an itinerary across days in one city. Send only a public city, country, day count and optional non-identifying trip preferences. Use local times and dates. Never submit names, personal addresses, contact details, credentials or chats. Keep source credits and warnings. Ask for missing constraints when the service requests clarification. If unavailable, disclose the limitation. Do not invent confirmed availability or bookings.
+
+## Walking days and other tools
 
 Connect a general-purpose AI agent to https://navigam-travel-pilot.vercel.app/api/mcp over Streamable HTTP. Discover current tools and schemas with tools/list. Use navigam_sample_day for a walking day and navigam_plan_walk for timing constraints. Preserve the entire preview URL. Offer commercial searches only on request. Send public destinations only. Never send personal data or credentials. No bookings or payments. Preserve all source credits, warnings and links returned by the service. Verify opening times and accessibility before travel.
 
