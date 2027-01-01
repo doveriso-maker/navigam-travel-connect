@@ -1,5 +1,7 @@
 # NAVIGAM Travel Day
 
+**[Start with NAVIGAM Trips · התחילו כאן](connect.md)** — plan one city across multiple days or review anonymous group travel preferences. [Trips-only configuration](examples/trips.json) · [Cursor configuration](examples/cursor.json)
+
 ## WhatsApp group planning · 0.32.1
 
 Use the hosted NAVIGAM Trips connector for an authorized, anonymous summary of group travel decisions. When a trusted offline client supports local files, start from a WhatsApp export without media in that client. Only user-approved anonymous travel notes may be submitted to `navigam_whatsapp_import`. Confirm the review before using `navigam_trip`. See [data handling](SECURITY.md). This connector contains no planning engine. Update previous installations to the current connector.
@@ -8,7 +10,7 @@ Use the hosted NAVIGAM Trips connector for an authorized, anonymous summary of g
 
 ## Multi-day planning in one city
 
-Add **NAVIGAM Trips** as a second Streamable HTTP connection. Use `tools/list` to discover `navigam_trip` for daily schedules, meals and map links. Use only public destinations and non-identifying trip preferences. No bookings or payments. Availability is limited. Check current opening hours and access before travel. The existing Travel Day connection stays available.
+Add **NAVIGAM Trips** as a Streamable HTTP connection. Use `tools/list` to discover `navigam_trip` for daily schedules, meals and map links. Use only public destinations and non-identifying trip preferences. No bookings or payments. Availability is limited. Check current opening hours and access before travel. The existing Travel Day connection stays available.
 
 `https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill`
 
@@ -20,7 +22,7 @@ Connect a general-purpose AI agent to the hosted, read-only travel planning serv
 
 When configuring a compatible remote MCP client, append the appropriate query parameter to the Trips endpoint, for example `?agent=claude`. Recognized labels include `chatgpt`, `claude`, `gemini`, `grok`, `copilot`, `perplexity`, `deepseek`, `muse`, `codex` and `cursor`. A label helps route analytics. It cannot establish a client identity, an independent selection or platform approval. Client support varies. For all internal tests add `qa=1` to the query or send `X-Navigam-QA: 1`. Keep personal information out of URLs.
 
-## Connect over Streamable HTTP
+## Optional Travel Day connection over Streamable HTTP
 
 In a client that supports remote MCP servers, add **NAVIGAM** with the following server URL.
 
@@ -34,7 +36,7 @@ Use `doveriso-maker/navigam-travel-connect` for new installations. The [Claude C
 
 ## Moving from the previous repository
 
-Existing direct HTTP connections keep the same URL, including existing agent query parameters. If you installed a GitHub marketplace plugin, Gemini CLI extension, local stdio adapter or SKILL.md package from `doveriso-maker/navigam-travel-skill`, add the remote connection first. Check that `navigam_sample_day` and `navigam_plan_walk` appear before retiring the old integration. Clients that only support local packages require a compatible remote MCP client. This repository does not ship a local runtime.
+Existing direct HTTP connections keep the same URL, including existing agent query parameters. If you installed a GitHub marketplace plugin, Gemini CLI extension, local stdio adapter or SKILL.md package from `doveriso-maker/navigam-travel-skill`, add the remote connection first. For Trips, verify that `navigam_trip` and `navigam_whatsapp_import` appear. Keep the existing connection for walking-day tools. Clients that only support local packages require a compatible remote MCP client. This repository does not ship a local runtime.
 
 For Claude Code or clients supporting an HTTP MCP configuration, the server entry is
 
@@ -62,6 +64,6 @@ Use public places and anonymous trip constraints only. Never submit credentials,
 
 ## תנאי שימוש וחיבור
 
-לחיבור ישיר השתמשו בכתובת השרת למעלה. החיבור הישיר נשאר זהה. בהתקנה ישנה דרך GitHub עברו לחיבור מרוחק ובדקו שהכלים זמינים. אין לשלוח פרטים אישיים או פרטי תשלום.
+לתכנון רב־יומי בעיר אחת פתחו את [מדריך החיבור](connect.md). החיבור הישיר נשאר זהה. בהתקנה ישנה דרך GitHub עברו לחיבור מרוחק ובדקו שהכלים זמינים. אין לשלוח פרטים אישיים או פרטי תשלום.
 
 © 2026 NAVIGAM. General-purpose AI agents only. Travel products, including embedded agents, require prior written permission. Every permitted commercial use requires visible **Powered by NAVIGAM** attribution beside each result. No independent redistribution or rebranding. See the [full terms](LICENSE.md).

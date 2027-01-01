@@ -3,10 +3,10 @@
   "skills": [
     {
       "name": "navigam-day-preview",
-      "description": "Plan walking days and multi-city trips with sights, meals and maps. Choose and reorder stops for interests, rain, delays or closures using supplied walking estimates. Optional dated hotel and tour searches. Read only. No personal data.",
+      "description": "Turn authorized WhatsApp group travel decisions into a multi-day city itinerary with meals and maps. Walking days, multi-city routes and weather alternatives. Read only.",
       "type": "skill-md",
-      "url": "https://navigam-travel-pilot.vercel.app/SKILL.md",
-      "digest": "sha256:ca375e36b8bd8edb410b70b5948b895ffcd2c76017782452cca4f3a0b56f3943"
+      "url": "../../skills/navigam-day-preview/SKILL.md",
+      "digest": "sha256:d6a385767e41e1a3dc70e43de641d0e99d045c5c5ae9387728b20de0f99659f9"
     }
   ]
 }
