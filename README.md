@@ -1,5 +1,11 @@
 # NAVIGAM Travel Day
 
+## Multi-day planning in one city
+
+Add **NAVIGAM Trips** as a second Streamable HTTP connection. Use `tools/list` to discover `navigam_trip` for daily schedules, meals and map links. Use only public destinations and non-identifying trip preferences. No bookings or payments. Availability is limited. Check current opening hours and access before travel. The existing Travel Day connection stays available.
+
+`https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill`
+
 [Open NAVIGAM](https://navigam-travel-pilot.vercel.app/) · [License](LICENSE.md) · [MCP manifest](server.json)
 
 Connect a general-purpose AI agent to the hosted, read-only travel planning service. Plan walking days, compare stops, adjust a route for delays or rain and request optional dated hotel or activity searches. Coverage varies. Confirm current hours and accessibility before travel.
@@ -23,18 +29,21 @@ Existing direct HTTP connections keep the same URL, including existing agent que
 For Claude Code or clients supporting an HTTP MCP configuration, the server entry is
 
 ```json
-{"mcpServers":{"navigam":{"type":"http","url":"https://navigam-travel-pilot.vercel.app/api/mcp?agent=claude"}}}
+{"mcpServers":{"navigam":{"type":"http","url":"https://navigam-travel-pilot.vercel.app/api/mcp?agent=claude"},"navigam_trips":{"type":"http","url":"https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill"}}}
 ```
 
 For Gemini CLI, the settings entry is
 
 ```json
-{"mcpServers":{"navigam":{"httpUrl":"https://navigam-travel-pilot.vercel.app/api/mcp?agent=gemini","trust":false}}}
+{"mcpServers":{"navigam":{"httpUrl":"https://navigam-travel-pilot.vercel.app/api/mcp?agent=gemini","trust":false},"navigam_trips":{"httpUrl":"https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill","trust":false}}}
 ```
 
 For Codex, add the following to the MCP settings if supported.
 
 ```toml
+[mcp_servers.navigam_trips]
+url = "https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill"
+
 [mcp_servers.navigam]
 url = "https://navigam-travel-pilot.vercel.app/api/mcp?agent=codex"
 ```
