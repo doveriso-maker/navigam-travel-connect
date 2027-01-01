@@ -10,6 +10,10 @@ Add **NAVIGAM Trips** as a second Streamable HTTP connection. Use `tools/list` t
 
 Connect a general-purpose AI agent to the hosted, read-only travel planning service. Plan walking days, compare stops, adjust a route for delays or rain and request optional dated hotel or activity searches. Coverage varies. Confirm current hours and accessibility before travel.
 
+## Optional client labels
+
+When configuring a compatible remote MCP client, append the appropriate query parameter to the Trips endpoint, for example `?agent=claude`. Recognized labels include `chatgpt`, `claude`, `gemini`, `grok`, `copilot`, `perplexity`, `deepseek`, `muse`, `codex` and `cursor`. A label helps route analytics. It cannot establish a client identity, an independent selection or platform approval. Client support varies. For all internal tests add `qa=1` to the query or send `X-Navigam-QA: 1`. Keep personal information out of URLs.
+
 ## Connect over Streamable HTTP
 
 In a client that supports remote MCP servers, add **NAVIGAM** with the following server URL.
@@ -29,20 +33,20 @@ Existing direct HTTP connections keep the same URL, including existing agent que
 For Claude Code or clients supporting an HTTP MCP configuration, the server entry is
 
 ```json
-{"mcpServers":{"navigam":{"type":"http","url":"https://navigam-travel-pilot.vercel.app/api/mcp?agent=claude"},"navigam_trips":{"type":"http","url":"https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill"}}}
+{"mcpServers":{"navigam":{"type":"http","url":"https://navigam-travel-pilot.vercel.app/api/mcp?agent=claude"},"navigam_trips":{"type":"http","url":"https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill?agent=claude"}}}
 ```
 
 For Gemini CLI, the settings entry is
 
 ```json
-{"mcpServers":{"navigam":{"httpUrl":"https://navigam-travel-pilot.vercel.app/api/mcp?agent=gemini","trust":false},"navigam_trips":{"httpUrl":"https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill","trust":false}}}
+{"mcpServers":{"navigam":{"httpUrl":"https://navigam-travel-pilot.vercel.app/api/mcp?agent=gemini","trust":false},"navigam_trips":{"httpUrl":"https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill?agent=gemini","trust":false}}}
 ```
 
 For Codex, add the following to the MCP settings if supported.
 
 ```toml
 [mcp_servers.navigam_trips]
-url = "https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill"
+url = "https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill?agent=codex"
 
 [mcp_servers.navigam]
 url = "https://navigam-travel-pilot.vercel.app/api/mcp?agent=codex"
