@@ -1,14 +1,18 @@
 # NAVIGAM Trips
 
-Plan a stay in one city with daily stops, meals and map links. You can start with a public destination and the number of days, or with travel decisions from a group.
+**Turn group decisions into a trip you can keep using.** Plan 1–31 days in one city with arrival and departure times, meal breaks and maps. If plans change, use the same day's stops to review transfers, compare indoor alternatives or count anonymous votes.
+
+**מההחלטות בקבוצה למסלול שאפשר להמשיך לעבוד איתו.** אפשר להתחיל מסיכום אנונימי מאושר או ישירות מעיר ומספר ימים. אם צפוי גשם ביום השני, בודקים חלופות לפי התחנות שכבר נבחרו. שעות ומחירים הם הצעות, ויש לבדוק אותם מול המקור.
 
 ## Connect once
 
-In a client that supports a remote MCP server over Streamable HTTP, add **NAVIGAM Trips** using this URL.
+Use one Streamable HTTP connection for the full set of tools.
 
-`https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill`
+`https://navigam-travel-pilot.vercel.app/api/mcp`
 
-No NAVIGAM sign-in or API key is required. Approve the tools you want in your client. The two Trips tools are `navigam_trip` and `navigam_whatsapp_import`. If you only see walking-day tools, you have the separate Travel Day connection. Keep it if you use it. Add Trips to plan a multi-day stay. Availability depends on your client and account. [Setup examples](README.md#install-from-github) · [Privacy and data handling](SECURITY.md)
+No NAVIGAM account or API key is required. Choose which tools to allow. Check `tools/list` for `navigam_trip` and `navigam_whatsapp_import`. If the list is out of date, refresh discovery in your client before adding another connection. The standalone Trips endpoint offers just two tools and may not include links for day follow-ups. If your client lists both servers, choose the full connection for the itinerary and avoid duplicate calls.
+
+[Setup examples](README.md#install-from-github) · [Privacy and data handling](SECURITY.md)
 
 ## Try it in your own words
 
@@ -24,7 +28,7 @@ Check opening times, holiday schedules, travel times, prices and access before l
 
 בחיבור שתומך ב־MCP מרוחק מוסיפים את הכתובת שלמעלה ובוחרים את כלי התכנון. מתחילים בעיר, במדינה ובמספר הימים. אפשר להוסיף תאריכים, הרכב נוסעים, קצב ותחומי עניין. בקבוצה משתפים רק סיכום אנונימי מוסכם, בודקים את ההחלטות ומאשרים אותן לפני התכנון. קובץ השיחה נשאר אצלכם.
 
-## Optional walking-day connection
+## Walking days on the same connection
 
 Connect a general-purpose AI agent to https://navigam-travel-pilot.vercel.app/api/mcp over Streamable HTTP. Discover current tools and schemas with tools/list. Use navigam_sample_day for a walking day and navigam_plan_walk for timing constraints. Preserve the entire preview URL. Offer commercial searches only on request. Send public destinations only. Never send personal data or credentials. No bookings or payments. Preserve all source credits, warnings and links returned by the service. Verify opening times and accessibility before travel.
 

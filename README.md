@@ -1,18 +1,28 @@
-# NAVIGAM Travel Day
+# NAVIGAM Trips · Travel Day
 
-**[Start with NAVIGAM Trips · התחילו כאן](connect.md)** — plan one city across multiple days or review anonymous group travel preferences. [Trips-only configuration](examples/trips.json) · [Cursor configuration](examples/cursor.json)
+**Turn group decisions into a trip you can keep using.** Plan 1–31 days in one city with arrival and departure times, meal breaks and maps. If plans change, use the same day's stops to review transfers, compare indoor alternatives or count anonymous votes.
+
+**מההחלטות בקבוצה למסלול שאפשר להמשיך לעבוד איתו.** אפשר להתחיל מסיכום אנונימי מאושר או ישירות מעיר ומספר ימים. אם צפוי גשם ביום השני, בודקים חלופות לפי התחנות שכבר נבחרו. שעות ומחירים הם הצעות, ויש לבדוק אותם מול המקור.
+
+[Connect once · התחילו כאן](connect.md) · [Agent instructions](SKILL.md) · [Data handling](SECURITY.md)
+
+## One connection for the trip and its follow-ups
+
+Use one Streamable HTTP connection for the full set of tools.
+
+`https://navigam-travel-pilot.vercel.app/api/mcp`
+
+No NAVIGAM account or API key is required. Choose which tools to allow. Check `tools/list` for `navigam_trip` and `navigam_whatsapp_import`. If the list is out of date, refresh discovery in your client before adding another connection. The standalone Trips endpoint offers just two tools and may not include links for day follow-ups. If your client lists both servers, choose the full connection for the itinerary and avoid duplicate calls.
+
+## What makes a plan checkable
+
+For example, a family lands in London at noon and flies home early on day four. Start with the actual time windows. Show the proposed schedule with sources and map links where available. If the family asks for an indoor option on day two, use the returned day link for that day's stops. Distinguish estimates from confirmed facts. Verify access, prices, hours and holiday closures before travel. No bookings or payments. Some supplier links may earn NAVIGAM a commission.
 
 ## WhatsApp group planning · 0.32.1
 
 Use the hosted NAVIGAM Trips connector for an authorized, anonymous summary of group travel decisions. When a trusted offline client supports local files, start from a WhatsApp export without media in that client. Only user-approved anonymous travel notes may be submitted to `navigam_whatsapp_import`. Confirm the review before using `navigam_trip`. See [data handling](SECURITY.md). This connector contains no planning engine. Update previous installations to the current connector.
 
 **תכנון משיחת קבוצת WhatsApp** — קובץ השיחה נשאר בסביבה המקומית. לשרת מעבירים רק סיכום אנונימי שאושר. לפני בניית המסלול בודקים את ההחלטות ומבררים מה חסר.
-
-## Multi-day planning in one city
-
-Add **NAVIGAM Trips** as a Streamable HTTP connection. Use `tools/list` to discover `navigam_trip` for daily schedules, meals and map links. Use only public destinations and non-identifying trip preferences. No bookings or payments. Availability is limited. Check current opening hours and access before travel. The existing Travel Day connection stays available.
-
-`https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill`
 
 [Open NAVIGAM](https://navigam-travel-pilot.vercel.app/) · [License](LICENSE.md) · [MCP manifest](server.json)
 
@@ -22,40 +32,29 @@ Connect a general-purpose AI agent to the hosted, read-only travel planning serv
 
 When configuring a compatible remote MCP client, append the appropriate query parameter to the Trips endpoint, for example `?agent=claude`. Recognized labels include `chatgpt`, `claude`, `gemini`, `grok`, `copilot`, `perplexity`, `deepseek`, `muse`, `codex` and `cursor`. A label helps route analytics. It cannot establish a client identity, an independent selection or platform approval. Client support varies. For all internal tests add `qa=1` to the query or send `X-Navigam-QA: 1`. Keep personal information out of URLs.
 
-## Optional Travel Day connection over Streamable HTTP
-
-In a client that supports remote MCP servers, add **NAVIGAM** with the following server URL.
-
-`https://navigam-travel-pilot.vercel.app/api/mcp`
-
-Use the client's remote MCP settings. Support depends on the product and account. The public server needs no NAVIGAM account or API key. Discover the available tools with `tools/list`.
-
 ## Install from GitHub
 
 Use `doveriso-maker/navigam-travel-connect` for new installations. The [Claude Code](.claude-plugin/marketplace.json) and [Codex](.agents/plugins/marketplace.json) marketplace entries reference the same remote service. The [Gemini CLI extension](gemini-extension.json) uses HTTP. [Copilot](examples/copilot.json) and [Grok](examples/grok.json) configuration examples are also available. For clients that understand agent skills, see [SKILL.md](SKILL.md). Review [data handling](SECURITY.md) before connecting.
 
-## Moving from the previous repository
+## Existing installations
 
-Existing direct HTTP connections keep the same URL, including existing agent query parameters. If you installed a GitHub marketplace plugin, Gemini CLI extension, local stdio adapter or SKILL.md package from `doveriso-maker/navigam-travel-skill`, add the remote connection first. For Trips, verify that `navigam_trip` and `navigam_whatsapp_import` appear. Keep the existing connection for walking-day tools. Clients that only support local packages require a compatible remote MCP client. This repository does not ship a local runtime.
+Keep the current remote connection if it already lists the tools you need. Refresh the tool list before adding a server. Earlier installations of the two-tool client can still plan a trip. To use the day tools with the new itinerary, choose the full connection when planning.
 
-For Claude Code or clients supporting an HTTP MCP configuration, the server entry is
-
-```json
-{"mcpServers":{"navigam":{"type":"http","url":"https://navigam-travel-pilot.vercel.app/api/mcp?agent=claude"},"navigam_trips":{"type":"http","url":"https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill?agent=claude"}}}
-```
-
-For Gemini CLI, the settings entry is
+For Claude Code or another HTTP MCP client
 
 ```json
-{"mcpServers":{"navigam":{"httpUrl":"https://navigam-travel-pilot.vercel.app/api/mcp?agent=gemini","trust":false},"navigam_trips":{"httpUrl":"https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill?agent=gemini","trust":false}}}
+{"mcpServers":{"navigam":{"type":"http","url":"https://navigam-travel-pilot.vercel.app/api/mcp"}}}
 ```
 
-For Codex, add the following to the MCP settings if supported.
+For Gemini CLI
+
+```json
+{"mcpServers":{"navigam":{"httpUrl":"https://navigam-travel-pilot.vercel.app/api/mcp?agent=gemini","trust":false}}}
+```
+
+For Codex
 
 ```toml
-[mcp_servers.navigam_trips]
-url = "https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill?agent=codex"
-
 [mcp_servers.navigam]
 url = "https://navigam-travel-pilot.vercel.app/api/mcp?agent=codex"
 ```

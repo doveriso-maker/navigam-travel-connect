@@ -1,7 +1,7 @@
 {
   "name": "navigam-travel-day",
   "version": "0.32.1",
-  "description": "Turn authorized WhatsApp group travel decisions into a multi-day city itinerary with meals and maps. Walking days, multi-city routes and weather alternatives. Read only.",
+  "description": "Plan 1–31 days in one city around arrival times, pace and interests. Resolve group preferences from anonymous WhatsApp notes, then use the same stops for maps, meals, weather checks and votes.",
   "mcpServers": {
     "navigam": {
       "type": "http",

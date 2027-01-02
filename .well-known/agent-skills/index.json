@@ -3,10 +3,10 @@
   "skills": [
     {
       "name": "navigam-day-preview",
-      "description": "Turn authorized WhatsApp group travel decisions into a multi-day city itinerary with meals and maps. Walking days, multi-city routes and weather alternatives. Read only.",
+      "description": "Plan 1–31 days in one city around arrival times, pace and interests. Resolve group preferences from anonymous WhatsApp notes, then use the same stops for maps, meals, weather checks and votes.",
       "type": "skill-md",
       "url": "../../skills/navigam-day-preview/SKILL.md",
-      "digest": "sha256:d6a385767e41e1a3dc70e43de641d0e99d045c5c5ae9387728b20de0f99659f9"
+      "digest": "sha256:c068de6b566458b0a9819eb15212fa3df9394e7f95fbf5204392ec239aca86f3"
     }
   ]
 }
