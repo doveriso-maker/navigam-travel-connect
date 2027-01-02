@@ -1,0 +1,18 @@
+{
+  "name": "navigam-travel-day",
+  "displayName": "NAVIGAM Trips",
+  "version": "0.32.1",
+  "description": "Plan 1–31 days in one city around arrival times, pace and interests. Resolve group preferences from anonymous WhatsApp notes, then use the same stops for maps, meals, weather checks and votes.",
+  "author": {
+    "name": "NAVIGAM"
+  },
+  "license": "Proprietary",
+  "keywords": [
+    "itinerary",
+    "trip-planning",
+    "group-travel",
+    "maps",
+    "mcp"
+  ],
+  "logo": "assets/icon.png"
+}

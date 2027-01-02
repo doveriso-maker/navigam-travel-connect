@@ -28,6 +28,9 @@ Choose **one** path. Review the server address and tool permissions. Merge the n
 | OpenCode | Merge [opencode.json](examples/opencode.json) into your OpenCode configuration. |
 | Cline | In MCP server settings, use [cline.json](examples/cline.json). Automatic approvals stay off. |
 | DeepSeek API | Use the [two function definitions](examples/deepseek-tools.json) and implement the dispatch step below. |
+| OpenClaw | Merge [openclaw.json](examples/openclaw.json) under the existing MCP configuration. [OpenClaw guide](https://docs.openclaw.ai/tools/mcp) |
+| Manus | Where available, select a custom MCP connector and supply the address above. [Manus guide](https://help.manus.im/en/articles/12231777-how-can-i-use-manus-connectors) |
+| Genspark | If your workspace offers an MCP URL connection, enter the address above and review available tools. [Genspark guide](https://www.genspark.ai/helpcenter/connectors-and-integrations) |
 | Other agents | Choose remote MCP over Streamable HTTP if supported. A client that reads [SKILL.md](SKILL.md) still needs a tool connection. |
 
 ### Gemini CLI

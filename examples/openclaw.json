@@ -1,0 +1,11 @@
+{
+  "mcp": {
+    "servers": {
+      "navigam": {
+        "url": "https://navigam-travel-pilot.vercel.app/api/mcp",
+        "transport": "streamable-http",
+        "enabled": true
+      }
+    }
+  }
+}

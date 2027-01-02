@@ -1,0 +1,17 @@
+{
+  "name": "navigam-travel",
+  "owner": {
+    "name": "NAVIGAM"
+  },
+  "metadata": {
+    "description": "Hosted travel planning for general-purpose AI agents",
+    "version": "0.32.1"
+  },
+  "plugins": [
+    {
+      "name": "navigam-travel-day",
+      "source": "./plugins/navigam-travel-day",
+      "description": "Plan 1–31 days in one city around arrival times, pace and interests. Resolve group preferences from anonymous WhatsApp notes, then use the same stops for maps, meals, weather checks and votes."
+    }
+  ]
+}
