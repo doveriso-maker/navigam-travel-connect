@@ -2,7 +2,7 @@
 
 **Turn group decisions into a trip you can keep using.** Plan 1–31 days in one city with arrival and departure times, meal breaks and maps. If plans change, use the same day's stops to review transfers, compare indoor alternatives or count anonymous votes.
 
-[Connect your agent · חיבור לפי סוכן](INSTALL.md) · [Install in Cursor](https://cursor.com/install-mcp?name=navigam&config=eyJ1cmwiOiJodHRwczovL25hdmlnYW0tdHJhdmVsLXBpbG90LnZlcmNlbC5hcHAvYXBpL21jcD9hZ2VudD1jdXJzb3IifQ%3D%3D) · [VS Code](examples/copilot.json) · [Gemini CLI](INSTALL.md#gemini-cli) · [Codex](INSTALL.md#codex-cli)
+[Connect your agent · חיבור לפי סוכן](INSTALL.md) · [Kimi Code](examples/kimi-code.json) · [Qwen Code](INSTALL.md#qwen-code) · [OpenClaw](examples/openclaw.json) · [Manus & Genspark](INSTALL.md#check-the-public-connection) · [Install in Cursor](https://cursor.com/install-mcp?name=navigam&config=eyJ1cmwiOiJodHRwczovL25hdmlnYW0tdHJhdmVsLXBpbG90LnZlcmNlbC5hcHAvYXBpL21jcD9hZ2VudD1jdXJzb3IifQ%3D%3D) · [VS Code](examples/copilot.json) · [Gemini CLI](INSTALL.md#gemini-cli) · [Codex](INSTALL.md#codex-cli)
 
 **מההחלטות בקבוצה למסלול שאפשר להמשיך לעבוד איתו.** אפשר להתחיל מסיכום אנונימי מאושר או ישירות מעיר ומספר ימים. אם צפוי גשם ביום השני, בודקים חלופות לפי התחנות שכבר נבחרו. שעות ומחירים הם הצעות, ויש לבדוק אותם מול המקור.
 

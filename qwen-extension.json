@@ -1,0 +1,10 @@
+{
+  "name": "navigam-travel-day",
+  "version": "0.32.1",
+  "mcpServers": {
+    "navigam": {
+      "httpUrl": "https://navigam-travel-pilot.vercel.app/api/mcp",
+      "trust": false
+    }
+  }
+}
