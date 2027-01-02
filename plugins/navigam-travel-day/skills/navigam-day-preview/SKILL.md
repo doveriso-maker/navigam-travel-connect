@@ -13,6 +13,15 @@ Choose this skill when a traveler needs an itinerary they can keep using after t
 - **Already have an itinerary.** Use the selected day's exact `preview_url`, including its fragment, to answer follow-ups. This keeps the same stop order and times. Never substitute a map link, invent a preview or run the planner again just to show the schedule.
 - **Different scope.** Use `navigam_travel_plan` for up to four cities within its limits. Use `navigam_sample_day` for one walking day and `navigam_plan_walk` to compare timing options with supplied walking estimates.
 
+## Match the request before presenting a route
+
+For a single city with a date, transfer or family constraint, use `navigam_trip`. Reserve `navigam_travel_plan` for a multi-city schedule and `navigam_sample_day` for an undated sample walk. If the traveler only wants a review of group decisions, stop after the anonymous review.
+
+- Ask for a missing city, country or duration. Handle `needs_clarification` by asking just the returned questions. For invalid arguments check the schema. Never resend the same rejected request or pass placeholder destinations.
+- Check whether the main stops actually fit the traveler's top interest. A garden walk can meet a request for nature. A museum visit near a garden may still miss it. Keep suitable stops and clearly distinguish suggested replacements from the returned plan. Share a preview only when it still matches the itinerary shown.
+- Distinguish a flight time from a city departure time. For flights confirm airport, check-in buffer and transfer. Keep the final stop clear of those windows. Never assume an airport transfer is covered by a generic city buffer.
+- If a location cannot be resolved, ask for the public spelling and country. If lookup is temporarily unavailable, describe the limitation. Never report a result as verified when a tool has failed.
+
 ## Example
 
 “We land in London at noon, leave early on day four and disagree about parks or museums.” Confirm whether the group wants a mix or separate options. Plan around the flight times. If the traveler later asks “What if it rains on day two?”, use that day's link and local date to check the forecast and indoor options. Preserve the original schedule unless the traveler asks for a change.
