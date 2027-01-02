@@ -1,0 +1,9 @@
+{
+  "mcp": {
+    "navigam": {
+      "type": "remote",
+      "url": "https://navigam-travel-pilot.vercel.app/api/mcp",
+      "enabled": true
+    }
+  }
+}

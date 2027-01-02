@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "navigam": {
+      "type": "streamableHttp",
+      "url": "https://navigam-travel-pilot.vercel.app/api/mcp",
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}

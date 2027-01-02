@@ -6,10 +6,6 @@
     "navigam": {
       "httpUrl": "https://navigam-travel-pilot.vercel.app/api/mcp?agent=gemini",
       "trust": false
-    },
-    "navigam_trips": {
-      "httpUrl": "https://asnnvwoersrhrgdantll.supabase.co/functions/v1/navigam-trip-skill?agent=gemini",
-      "trust": false
     }
   }
 }
